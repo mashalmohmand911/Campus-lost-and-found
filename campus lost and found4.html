@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Lost & Found</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #FFF1E6;
+            color: #243B53;
+        }
+
+        header {
+            background-color: #243B53;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 8px solid #FF6B6B;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        header p {
+            font-size: 17px;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 22px;
+        }
+
+        .intro h2 {
+            color: #FF6B6B;
+            font-size: 28px;
+        }
+
+        .items {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            width: 230px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #243B5320;
+            text-align: center;
+            padding: 25px 12px;
+            border-top: 8px solid #4ECDC4;
+        }
+
+        .card:nth-child(2) {
+            border-top-color: #FF6B6B;
+        }
+
+        .card:nth-child(3) {
+            border-top-color: #FFD166;
+        }
+
+        .card h3 {
+            color: #243B53;
+            font-size: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #4ECDC4;
+            color: #243B53;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .card:nth-child(2) .tag {
+            background-color: #FFD166;
+        }
+
+        .form-box {
+            background-color: #F7B7A3;
+            max-width: 420px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px #243B5320;
+        }
+
+        .form-box h2 {
+            color: #243B53;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 2px solid #4ECDC4;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #FF6B6B;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #243B53;
+        }
+
+        footer {
+            background-color: #243B53;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+            border-top: 6px solid #FFD166;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Campus Lost & Found</h1>
+        <p>Lost something? Found something? Let's help each other!</p>
+    </header>
+
+    <section class="intro">
+        <h2>Recently Reported Items</h2>
+        <p>Check the items below. Maybe one of them belongs to you!</p>
+    </section>
+
+    <section class="items" id="itemsList">
+
+        <div class="card">
+            <h3>Black Backpack</h3>
+            <p>Found near the library</p>
+            <span class="tag">Found</span>
+        </div>
+
+        <div class="card">
+            <h3>Eyeglasses</h3>
+            <p>Lost in the cafeteria</p>
+            <span class="tag">Lost</span>
+        </div>
+
+        <div class="card">
+            <h3>Wristwatch</h3>
+            <p>Found in the classroom</p>
+            <span class="tag">Found</span>
+        </div>
+
+    </section>
+
+    <section class="form-box">
+
+        <h2>Report an Item</h2>
+
+        <form onsubmit="sendReport(event)">
+
+            <label>Item Name:</label>
+            <input type="text" id="itemName"
+                   placeholder="Enter item name" required>
+
+            <label>Lost or Found?</label>
+            <select id="itemStatus">
+                <option>Lost</option>
+                <option>Found</option>
+            </select>
+
+            <label>Location:</label>
+            <input type="text" id="itemLocation"
+                   placeholder="Enter location" required>
+
+            <label>Contact:</label>
+            <input type="text" id="itemContact"
+                   placeholder="Your phone or email" required>
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <p>Campus Lost & Found | Helping students find their belongings</p>
+    </footer>
+
+    <script>
+
+        function sendReport(event) {
+
+            event.preventDefault();
+
+            var name = document.getElementById("itemName").value;
+            var status = document.getElementById("itemStatus").value;
+            var location = document.getElementById("itemLocation").value;
+
+            var card = document.createElement("div");
+            card.className = "card";
+
+            var heading = document.createElement("h3");
+            heading.textContent = name;
+
+            var place = document.createElement("p");
+            place.textContent = location;
+
+            var tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = status;
+
+            card.appendChild(heading);
+            card.appendChild(place);
+            card.appendChild(tag);
+
+            document.getElementById("itemsList").appendChild(card);
+
+            alert("Your item has been reported successfully!");
+
+            document.querySelector("form").reset();
+        }
+
+    </script>
+
+</body>
+</html>
